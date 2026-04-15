@@ -6,6 +6,7 @@ import { KPICard, KPIGrid } from '@/components/common/KPICard';
 import { MetricAreaChart, MetricLineChart } from '@/components/common/MetricChart';
 import { ChartSkeleton, CardSkeleton } from '@/components/common/LoadingSpinner';
 import DemoModeBanner from '@/components/common/DemoModeBanner';
+import ErrorBanner from '@/components/common/ErrorBanner';
 import { BingWebmasterMetrics } from '@/types';
 import { MousePointerClick, Eye, TrendingUp, Percent, Search } from 'lucide-react';
 
@@ -40,7 +41,7 @@ export default function BingWebmasterPage() {
         {isLoading ? (
           <><KPIGrid cols={4}>{Array.from({length:4}).map((_,i)=><CardSkeleton key={i}/>)}</KPIGrid><ChartSkeleton/></>
         ) : error ? (
-          <div className="card p-8 text-center text-red-400">Fehler beim Laden der Daten.</div>
+          <ErrorBanner onRetry={() => refetch()} />
         ) : data ? (
           <>
             <KPIGrid cols={4}>

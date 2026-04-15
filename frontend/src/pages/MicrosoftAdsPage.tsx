@@ -6,6 +6,7 @@ import { KPICard, KPIGrid } from '@/components/common/KPICard';
 import { MetricAreaChart, MetricBarChart } from '@/components/common/MetricChart';
 import { ChartSkeleton, CardSkeleton } from '@/components/common/LoadingSpinner';
 import DemoModeBanner from '@/components/common/DemoModeBanner';
+import ErrorBanner from '@/components/common/ErrorBanner';
 import StatusBadge from '@/components/common/StatusBadge';
 import { MicrosoftAdsMetrics } from '@/types';
 import { Euro, Eye, MousePointerClick, Target, TrendingUp, BarChart3, Percent } from 'lucide-react';
@@ -42,7 +43,7 @@ export default function MicrosoftAdsPage() {
         {isLoading ? (
           <><KPIGrid cols={4}>{Array.from({length:8}).map((_,i)=><CardSkeleton key={i}/>)}</KPIGrid><ChartSkeleton/></>
         ) : error ? (
-          <div className="card p-8 text-center text-red-400">Fehler beim Laden der Daten.</div>
+          <ErrorBanner onRetry={() => refetch()} />
         ) : data ? (
           <>
             <KPIGrid cols={4}>

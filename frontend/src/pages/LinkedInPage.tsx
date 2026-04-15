@@ -6,6 +6,7 @@ import { KPICard, KPIGrid } from '@/components/common/KPICard';
 import { MetricAreaChart, MetricBarChart } from '@/components/common/MetricChart';
 import { ChartSkeleton, CardSkeleton } from '@/components/common/LoadingSpinner';
 import DemoModeBanner from '@/components/common/DemoModeBanner';
+import ErrorBanner from '@/components/common/ErrorBanner';
 import StatusBadge from '@/components/common/StatusBadge';
 import { LinkedInMetrics } from '@/types';
 import { Euro, Eye, MousePointerClick, Target, TrendingUp, Users, Percent, BarChart3 } from 'lucide-react';
@@ -49,7 +50,7 @@ export default function LinkedInPage() {
         {isLoading ? (
           <><KPIGrid cols={4}>{Array.from({length:8}).map((_,i)=><CardSkeleton key={i}/>)}</KPIGrid><ChartSkeleton/></>
         ) : error ? (
-          <div className="card p-8 text-center text-red-400">Fehler beim Laden der Daten.</div>
+          <ErrorBanner onRetry={() => refetch()} />
         ) : data ? (
           <>
             <KPIGrid cols={4}>

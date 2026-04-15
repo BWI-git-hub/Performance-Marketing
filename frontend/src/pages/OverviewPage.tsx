@@ -6,6 +6,7 @@ import { KPICard, KPIGrid } from '@/components/common/KPICard';
 import { MetricAreaChart, MetricBarChart, MetricPieChart } from '@/components/common/MetricChart';
 import LoadingSpinner, { CardSkeleton, ChartSkeleton } from '@/components/common/LoadingSpinner';
 import DemoModeBanner from '@/components/common/DemoModeBanner';
+import ErrorBanner from '@/components/common/ErrorBanner';
 import { DashboardOverview } from '@/types';
 import {
   Euro,
@@ -60,9 +61,7 @@ export default function OverviewPage() {
             <ChartSkeleton />
           </>
         ) : error ? (
-          <div className="card p-8 text-center text-red-400">
-            Fehler beim Laden der Daten. Bitte versuche es erneut.
-          </div>
+          <ErrorBanner onRetry={() => refetch()} />
         ) : data ? (
           <>
             {/* KPI Row */}
