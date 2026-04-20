@@ -307,6 +307,26 @@ export interface DashboardOverview {
   avgCTR: number;
   avgCPC: number;
   avgROAS: number;
+  dataMode: 'live' | 'mixed' | 'demo';
+  webMetrics: {
+    ga4Sessions: number;
+    ga4Users: number;
+    ga4PageViews: number;
+    ga4GoalCompletions: number;
+    bingOrganicClicks: number;
+    bingOrganicImpressions: number;
+    bingOrganicCTR: number;
+  };
+  sourceStatus: Array<{
+    platform: Platform;
+    label: string;
+    mode: 'live' | 'mixed' | 'demo' | 'disconnected';
+    connectedAccounts: number;
+    liveAccounts: number;
+    demoAccounts: number;
+    lastSync: string;
+    message: string;
+  }>;
   platformBreakdown: Array<{
     platform: Platform;
     label: string;
