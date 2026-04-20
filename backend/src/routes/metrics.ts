@@ -45,6 +45,16 @@ const SOURCE_CREDENTIAL_CHECKS: Partial<Record<Platform, string[]>> = {
   google_conversion: ['refreshToken'],
 };
 
+const SOURCE_LIVE_READY: Partial<Record<Platform, boolean>> = {
+  meta: true,
+  google_analytics: true,
+  google_ads: true,
+  microsoft_ads: false,
+  bing_webmaster: true,
+  linkedin: false,
+  google_conversion: false,
+};
+
 function parseCredentials(rawCredentials: string): Record<string, string> {
   try {
     return JSON.parse(rawCredentials || '{}') as Record<string, string>;
@@ -195,10 +205,12 @@ router.get('/dashboard', async (req, res, next) => {
 
       const credentials = parseCredentials(row.credentials);
       const isCredentialComplete = hasRequiredCredentials(platform, credentials);
+      const isLiveReady = SOURCE_LIVE_READY[platform] === true;
+      const isLiveAccount = isCredentialComplete && isLiveReady;
       const sourceCounter = sourceCounters.get(platform);
       if (sourceCounter) {
         sourceCounter.connected += 1;
-        if (isCredentialComplete) sourceCounter.live += 1;
+        if (isLiveAccount) sourceCounter.live += 1;
         else sourceCounter.demo += 1;
       }
 
@@ -290,7 +302,9 @@ router.get('/dashboard', async (req, res, next) => {
       } else if (mode === 'mixed') {
         message = `${counters.live} live / ${counters.demo} demo account(s)`;
       } else if (mode === 'demo') {
-        message = 'Credentials incomplete. Demo fallback is active.';
+        message = SOURCE_LIVE_READY[platform] === false
+          ? 'Connector currently uses demo fallback while live API integration is finalized.'
+          : 'Credentials incomplete. Demo fallback is active.';
       }
       if (counters.errors > 0) {
         message = `${message} ${counters.errors} sync error(s) occurred.`;
